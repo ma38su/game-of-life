@@ -121,7 +121,7 @@ function GameOfLife(props: Props) {
     return () => clearInterval(id);
   }, [states, stop, boundary]);
 
-  const handleClickCell = React.useCallback((x, y) => {
+  const handleClickCell = React.useCallback((x: number, y: number) => {
     setState(states => {
       const newStates = [...states];
       const newRow = [...newStates[y]];
@@ -135,7 +135,7 @@ function GameOfLife(props: Props) {
     setStop(prev => !prev);
   }, []);
 
-  const handleReadData = React.useCallback((lines) => {
+  const handleReadData = React.useCallback((lines: string[]) => {
     setState(states => {
       const table: boolean[][] = [];
       for (const line of lines) {
@@ -150,7 +150,7 @@ function GameOfLife(props: Props) {
     })
   }, []);
 
-  const handleRandomData = React.useCallback((rate) => {
+  const handleRandomData = React.useCallback((rate: number) => {
     setState(generateState(width, height, rate))
   }, [width, height]);
 

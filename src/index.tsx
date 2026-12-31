@@ -1,6 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import reportWebVitals from './reportWebVitals';
+import { createRoot } from 'react-dom/client';
 import { GameOfLife } from './components/GameOfLife';
 import './index.css';
 
@@ -18,15 +17,9 @@ const width = parseInt(queries['width'] ?? '100');
 const height = parseInt(queries['height'] ?? '100');
 const rate = parseFloat(queries['rate'] ?? '0.1');
 
-ReactDOM.render(
+createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <h1>Game of Life</h1>
     <GameOfLife width={width} height={height} rate={rate} />
-  </React.StrictMode>,
-  document.getElementById('root')
+  </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
